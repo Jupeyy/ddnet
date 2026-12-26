@@ -6,6 +6,7 @@ if(NOT CMAKE_CROSSCOMPILING)
   if(MYSQL_CONFIG)
     execute_process(COMMAND ${MYSQL_CONFIG} --include
       OUTPUT_VARIABLE MY_TMP
+      OUTPUT_STRIP_TRAILING_WHITESPACE
     )
 
     string(REGEX REPLACE "-I([^ ]*)( .*)?" "\\1" MY_TMP "${MY_TMP}")
@@ -14,6 +15,7 @@ if(NOT CMAKE_CROSSCOMPILING)
 
     execute_process(COMMAND ${MYSQL_CONFIG} --libs_r
       OUTPUT_VARIABLE MY_TMP
+      OUTPUT_STRIP_TRAILING_WHITESPACE
     )
 
     set(MYSQL_CONFIG_LIBRARIES "")
